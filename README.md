@@ -37,8 +37,8 @@ A streamlined, standalone Gradio workstation built on top of the open-source [AC
 
 ### 2. Clone & Launch
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-cd YOUR_REPO_NAME
+git clone https://github.com/cloudyCloyster/Vertigo-Studio_AceStep-Music.git
+cd Vertigo-Studio_AceStep-Music
 
 # Optional: Enable Low-VRAM mode for 6GB–8GB GPUs
 # export ACEMUSIC_LOW_VRAM=1   (Linux/macOS)
@@ -64,6 +64,6 @@ Open `http://localhost:7860` in your browser. On first run, the weights (`lm-int
 
 ## 📜 Credits & License
 
-* **Audio-Vertigo UI & Forge Modifications:** Open-source community wrapper (MIT / Apache 2.0).
+* **Audio-Vertigo UI & Forge Modifications:** Dual-licensed under Apache-2.0 AND MIT; see [`LICENSE`](./LICENSE).
 * **Underlying Music Models & Runner:** Built on [ACE-Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) (Apache 2.0).
 * **Optional Audio Cover Transcription:** Powered by [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) (`CC BY-NC 4.0` — non-commercial use only when reference audio covers are enabled).
