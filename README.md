@@ -1,61 +1,69 @@
----
-title: ACE Music V1 Flash
-emoji: 🎵
-colorFrom: blue
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.12"
-app_file: app.py
-pinned: false
-short_description: Full songs from a description and lyrics, streamed live
-models:
-  - ACE-Music/ACE-Music-V1-Flash
-  - m-a-p/SheetSage2
-  - m-a-p/MERT-v2-FullSong
-tags:
-  - ml-intern
+# ☣️ ACE-Music Audio-Vertigo Studio
+
+A streamlined, standalone Gradio workstation built on top of the open-source [ACE-Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) inference engine. Designed for **local GPUs, remote cloud instances (RunPod/Vast.ai), and ZeroGPU deployments**, it strips away fragile custom HTML/JS wrappers in favor of a single-file Python UI with an integrated **Audio-Vertigo Prompt Forge** and an **unlocked 10-minute (600s) duration ceiling**.
+
+![Audio-Vertigo Studio Banner](./assets/banner_placeholder.png)
+*(Drop your mascot logo or neon UI screenshot into `./assets/` and update this path!)*
+
 ---
 
-<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 2em"><a href="https://hf.co/chat?mode=ml-intern"><img src="https://hf.co/datasets/huggingface/badges/resolve/main/built-with-ml-intern-lg.svg" alt="Built with ML Intern" style="margin:0"></a><a href="https://hf.co/chat?mode=ml-intern&prompt=Enable%20ZeroGPU%20for%20akhaliq%2Fflash-demo" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1.5px solid #eee;border-radius:16px;background:#f9fbfc;color:#c2410c;font-weight:600;font-size:14px;text-decoration:none">Enable ZeroGPU ›</a><a href="https://hf.co/chat?mode=ml-intern&prompt=Help%20me%20configure%20HF_TOKEN%20for%20akhaliq%2Fflash-demo" style="display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border:1.5px solid #eee;border-radius:16px;background:#f9fbfc;color:#c2410c;font-weight:600;font-size:14px;text-decoration:none">Add model token ›</a></div>
+## ✨ What's Different in This Build?
 
-# ACE Music V1 Flash
+* **Zero Fragile Frontend Dependencies:** Runs strictly off `app.py` and `runner.py`—no external `.html`, `.js`, or `workflow.json` files required.
+* **Unlocked 10-Minute Rock Operas (Local & Remote):** Automatically expands the generation slider to **600 seconds (10 minutes)** on local or remote hardware while preserving the 240-second safety cap when hosted on ZeroGPU.
+* **Audio-Vertigo Prompt Forge:**
+  * **3-Tier Genre Collision Engine:** Mash up 80+ eclectic styles (e.g., *1920s Electro Swing* + *Traditional Irish Bar Fight Anthem* + *Bonham-Style Heavy Blues Drum Solo*).
+  * **Vocal Range & Delivery Pairings:** Pre-built dual-vocal contrasts (e.g., *Tuvan Khoomei Throat Singing + Operatic Tenor*).
+  * **Graduated BPM Slider & Cheat-Sheet:** Interactive `40–220 BPM` slider paired with a rhythmic collision reference table.
+  * **Lyrical Whiplash Injector:** Automatically splits raw lyrics into stanzas and injects alternating `[Section - Genre]` headers.
+* **Lazy SheetSage2 Cover Pipeline:** Only builds the isolated transcription virtual environment if you actually upload a reference audio track, keeping cold startups fast.
+* **Brutalist Neon UI:** Pitch-black (`#0A0A0A`), neon acid-green (`#39FF14`), safety-orange (`#FF5F1F`) piping, and hot-magenta (`#FF007F`) controls.
 
-Write a description of the music and, if you like, the lyrics. The model plans the song, can write a musical score (ABC), then writes the music; you hear it while the rest is still being made, and download the whole song as MP3 or FLAC at the end.
+---
 
-## Gradio app
+## 🖥️ Interface Preview
 
-`app.py` is a standalone Gradio Blocks app that can run locally, on a remote host, or as a Hugging Face Space. It includes the Audio-Vertigo Prompt Forge for combining genres, vocal approaches, modifiers, and target BPM; the app can also add alternating genre headers to lyric sections. Songs stream in the Gradio audio player and MP3/FLAC masters are offered when generation completes.
+| Audio-Vertigo Prompt Forge | Live 48 kHz Streaming & Mastering |
+| :---: | :---: |
+| ![Prompt Forge Screenshot](./assets/screenshot_forge.png) | ![Streaming Output Screenshot](./assets/screenshot_player.png) |
 
-Run locally with `python app.py`. The server binds to `0.0.0.0` and uses the `PORT` environment variable when set (default `7860`). The generation pipeline uses the same `compose` generator and `master` post-processing path in every deployment.
+---
 
-**Covers**: upload a song and the new one keeps its melody and chords. [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) transcribes the song into a score, the model plans the cover from your description and follows that score, and the cover is as long as the original (up to 240 s on ZeroGPU Spaces and 600 s otherwise). SheetSage2's weights are CC BY-NC 4.0: covers are for non-commercial use.
+## 🚀 Quickstart (Local & Remote GPU)
 
-This Space runs on ZeroGPU. The language model runs on the captured-graph PyTorch runtime at 4 bits, and the DiT and the audio decoder in PyTorch, all in the Space's process. SheetSage2 needs Transformers 4.45, so its virtual environment and model files are prepared only when a reference cover is first uploaded; it runs through `acemusic/cover/sheetsage2_runner.py`. The service and the desktop app run the same models; see the [repository](https://github.com/ACE-Music/ACE-Music-V1-Flash) for local installs and vLLM.
+### 1. Prerequisites
+* **Python 3.10+** and an NVIDIA GPU (**8 GB+ VRAM** recommended; use `ACEMUSIC_LOW_VRAM=1` on 6–8 GB cards).
+* Base `acemusic` runtime installed from the upstream [ACE-Music-V1-Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) package.
 
-## Settings
+### 2. Clone & Launch
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+cd YOUR_REPO_NAME
 
-| Variable | Default | |
-| --- | --- | --- |
-| `HF_TOKEN` (secret) | | A token that can read the model repository while it is private |
-| `ACEMUSIC_REPOSITORY` | `ACE-Music/ACE-Music-V1-Flash` | The model repository |
-| `ACEMUSIC_LM` | `lm-int4` | The language model folder: `lm`, `lm-int8` or `lm-int4` |
-| `ACEMUSIC_LM_BACKEND` | `nanovllm` | `nanovllm`, or `transformers` for the portable baseline |
-| `ACEMUSIC_MODELS` | | A local folder with the models, instead of downloading them |
-| `ACEMUSIC_SHEETSAGE2` | | A local folder with `SheetSage2/` and `MERT-v2-FullSong/`, instead of downloading them |
+# Optional: Enable Low-VRAM mode for 6GB–8GB GPUs
+# export ACEMUSIC_LOW_VRAM=1   (Linux/macOS)
+# set ACEMUSIC_LOW_VRAM=1      (Windows CMD)
 
-## Embedding
-
-The Space can be embedded with Gradio's standard embed options or as an iframe:
-
-```html
-<iframe src="https://akhaliq-flash-demo.hf.space/" style="width:100%;height:1100px;border:0" allow="autoplay"></iframe>
+python app.py
 ```
+Open `http://localhost:7860` in your browser. On first run, the weights (`lm-int4`, `dit`, and `decoder`) are automatically cached locally.
 
-The app uses Gradio's standard embedding behavior; it does not inject custom scripts into the embedding page.
+---
 
-ZeroGPU counts a visitor's GPU time against their Hugging Face account when they are signed in on huggingface.co. Embedded elsewhere, visitors are usually anonymous and share the smaller allowance of their IP address.
+## ⚙️ Environment Variables
 
-The Gradio interface and the underlying `acemusic/` runtime are in this repository; the runtime is from the official Flash implementation.
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `ACEMUSIC_MODELS` | `./models/...` | Custom local directory containing `lm*/`, `dit/`, and `decoder/`. |
+| `ACEMUSIC_LM` | `lm-int4` | Language model quantization folder (`lm-int4`, `lm-fp8`, etc.). |
+| `ACEMUSIC_LM_BACKEND` | `nanovllm` | Inference backend (`nanovllm` or `transformers`). |
+| `ACEMUSIC_LOW_VRAM` | `0` | Set to `1` to swap DiT and audio decoder in/out of VRAM on smaller GPUs. |
+| `PORT` | `7860` | Local web server port. |
 
-Compatibility note: the published runtime has no forward pass for 18 `refiner_*` tensors in the current DiT checkpoint. `acemusic/backend/pytorch/dit.py` ignores exactly those known keys with a warning and retains strict loading for every other tensor.
+---
+
+## 📜 Credits & License
+
+* **Audio-Vertigo UI & Forge Modifications:** Open-source community wrapper (MIT / Apache 2.0).
+* **Underlying Music Models & Runner:** Built on [ACE-Music V1 Flash](https://huggingface.co/ACE-Music/ACE-Music-V1-Flash) (Apache 2.0).
+* **Optional Audio Cover Transcription:** Powered by [SheetSage2](https://huggingface.co/m-a-p/SheetSage2) (`CC BY-NC 4.0` — non-commercial use only when reference audio covers are enabled).
